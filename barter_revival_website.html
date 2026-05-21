@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Barter Revival — Build Your Tribe. Thrive Without Permission.</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5F0E8;
+  --warm-white: #FDFAF5;
+  --earth: #2C1810;
+  --bark: #5C3D2E;
+  --clay: #A0522D;
+  --harvest: #C8860A;
+  --sage: #4A5E3A;
+  --sage-light: #7A9E6A;
+  --rust: #8B3A2A;
+  --gold: #D4A017;
+  --ink: #1A1008;
+  --mist: #E8E0D0;
+  --serif: 'Playfair Display', Georgia, serif;
+  --body: 'Source Serif 4', Georgia, serif;
+  --mono: 'DM Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--warm-white);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: var(--earth);
+  padding: 0.9rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand {
+  font-family: var(--serif); font-size: 1.1rem; font-weight: 700;
+  color: var(--cream); letter-spacing: 0.02em; text-decoration: none;
+}
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a {
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--mist); text-decoration: none;
+  opacity: 0.8; transition: opacity 0.2s;
+}
+.nav-links a:hover { opacity: 1; }
+.nav-cta {
+  background: var(--harvest); color: var(--ink) !important;
+  padding: 0.4rem 1.1rem; border-radius: 2px; opacity: 1 !important;
+  font-weight: 500;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  background: var(--earth);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 7rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(200,134,10,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(74,94,58,0.1) 0%, transparent 50%);
+}
+.hero-eyebrow {
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--harvest);
+  margin-bottom: 1.5rem; opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.2s;
+}
+.hero h1 {
+  font-family: var(--serif); font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 900; color: var(--cream); line-height: 1.05;
+  text-align: center; max-width: 820px;
+  opacity: 0; animation: fadeUp 0.9s ease forwards 0.4s;
+}
+.hero h1 em { font-style: italic; color: var(--harvest); }
+.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.2rem); color: var(--mist);
+  max-width: 560px; text-align: center; margin-top: 1.5rem;
+  font-weight: 300; line-height: 1.8;
+  opacity: 0; animation: fadeUp 0.9s ease forwards 0.6s;
+}
+.hero-actions {
+  display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+  margin-top: 2.5rem;
+  opacity: 0; animation: fadeUp 0.9s ease forwards 0.8s;
+}
+.btn-primary {
+  background: var(--harvest); color: var(--ink);
+  font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.12em;
+  text-transform: uppercase; font-weight: 500;
+  padding: 1rem 2.2rem; border-radius: 2px;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  display: inline-block;
+}
+.btn-primary:hover { background: var(--gold); transform: translateY(-1px); }
+.btn-secondary {
+  background: transparent; color: var(--cream);
+  font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 1rem 2.2rem; border-radius: 2px;
+  text-decoration: none; border: 1px solid rgba(245,240,232,0.3); cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s;
+  display: inline-block;
+}
+.btn-secondary:hover { border-color: var(--cream); transform: translateY(-1px); }
+.hero-scroll {
+  position: absolute; bottom: 2rem;
+  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: rgba(245,240,232,0.4);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  opacity: 0; animation: fadeUp 1s ease forwards 1.2s;
+}
+.scroll-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, rgba(245,240,232,0.4), transparent);
+}
+
+/* SECTION SHARED */
+section { padding: 6rem 2rem; }
+.container { max-width: 1100px; margin: 0 auto; }
+.container-narrow { max-width: 720px; margin: 0 auto; }
+.section-label {
+  font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--clay);
+  display: block; margin-bottom: 1rem;
+}
+.section-title {
+  font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700; line-height: 1.15; color: var(--earth);
+  margin-bottom: 1.5rem;
+}
+.section-title em { font-style: italic; color: var(--clay); }
+
+/* MANIFESTO */
+.manifesto {
+  background: var(--cream);
+  border-top: 3px solid var(--harvest);
+}
+.manifesto-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center;
+}
+.manifesto-quote {
+  font-family: var(--serif); font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  font-style: italic; font-weight: 700;
+  color: var(--earth); line-height: 1.35;
+  border-left: 4px solid var(--harvest);
+  padding-left: 2rem;
+}
+.manifesto-body p { margin-bottom: 1.2rem; color: var(--bark); font-weight: 300; }
+.manifesto-body strong { color: var(--earth); font-weight: 600; }
+
+/* WHAT YOU GET */
+.what-you-get { background: var(--warm-white); }
+.features-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem; margin-top: 3rem;
+}
+.feature-card {
+  padding: 2rem; border: 1px solid var(--mist);
+  border-radius: 4px; background: var(--warm-white);
+  transition: border-color 0.2s, transform 0.2s;
+  position: relative;
+}
+.feature-card:hover { border-color: var(--harvest); transform: translateY(-3px); }
+.feature-num {
+  font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.15em;
+  color: var(--harvest); display: block; margin-bottom: 0.75rem;
+}
+.feature-card h3 {
+  font-family: var(--serif); font-size: 1.3rem; font-weight: 700;
+  color: var(--earth); margin-bottom: 0.75rem;
+}
+.feature-card p { font-size: 0.95rem; color: var(--bark); font-weight: 300; line-height: 1.7; }
+
+/* EBOOK */
+.ebook-section { background: var(--earth); color: var(--cream); }
+.ebook-grid {
+  display: grid; grid-template-columns: 1fr 1.6fr;
+  gap: 5rem; align-items: center;
+}
+.ebook-cover {
+  background: var(--cream);
+  aspect-ratio: 3/4;
+  border-radius: 4px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 2.5rem;
+  box-shadow: -8px 8px 0 var(--harvest);
+  position: relative;
+}
+.ebook-cover-title {
+  font-family: var(--serif); font-size: 2rem; font-weight: 900;
+  color: var(--earth); text-align: center; line-height: 1.1;
+}
+.ebook-cover-sub {
+  font-size: 0.85rem; color: var(--bark); text-align: center;
+  margin-top: 1rem; font-style: italic;
+}
+.ebook-cover-badge {
+  position: absolute; top: -14px; right: -14px;
+  background: var(--harvest); color: var(--ink);
+  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.1em;
+  text-transform: uppercase; font-weight: 500;
+  padding: 0.4rem 0.8rem; border-radius: 2px;
+}
+.ebook-content .section-title { color: var(--cream); }
+.ebook-content .section-title em { color: var(--harvest); }
+.ebook-list { list-style: none; margin: 1.5rem 0 2rem; }
+.ebook-list li {
+  padding: 0.6rem 0; border-bottom: 1px solid rgba(245,240,232,0.1);
+  font-size: 0.95rem; color: var(--mist); font-weight: 300;
+  display: flex; align-items: flex-start; gap: 0.75rem;
+}
+.ebook-list li::before {
+  content: '→'; color: var(--harvest); flex-shrink: 0; font-family: var(--mono);
+}
+
+/* NEWSLETTER */
+.newsletter-section { background: var(--cream); }
+.newsletter-box {
+  background: var(--warm-white);
+  border: 2px solid var(--earth);
+  border-radius: 4px; padding: 3.5rem;
+  max-width: 680px; margin: 3rem auto 0;
+  text-align: center;
+}
+.newsletter-box h3 {
+  font-family: var(--serif); font-size: 2rem; font-weight: 700;
+  color: var(--earth); margin-bottom: 0.75rem;
+}
+.newsletter-box p { color: var(--bark); font-weight: 300; margin-bottom: 2rem; }
+.form-row { display: flex; gap: 0.75rem; max-width: 480px; margin: 0 auto; }
+.form-input {
+  flex: 1; padding: 0.85rem 1.2rem;
+  border: 1px solid var(--mist); border-radius: 2px;
+  font-family: var(--body); font-size: 1rem;
+  background: var(--warm-white); color: var(--ink);
+  outline: none; transition: border-color 0.2s;
+}
+.form-input:focus { border-color: var(--harvest); }
+.form-input::placeholder { color: #B0A898; }
+.form-note {
+  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--clay); margin-top: 1rem;
+}
+.weekly-items {
+  display: flex; justify-content: center; flex-wrap: wrap;
+  gap: 1.5rem; margin-top: 2rem;
+}
+.weekly-item {
+  font-size: 0.85rem; color: var(--bark); font-weight: 300;
+  display: flex; align-items: center; gap: 0.4rem;
+}
+.weekly-item::before { content: '✦'; color: var(--harvest); font-size: 0.6rem; }
+
+/* STORIES */
+.stories-section { background: var(--warm-white); }
+.stories-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem; margin-top: 3rem;
+}
+.story-card {
+  padding: 2rem; background: var(--cream);
+  border-radius: 4px;
+}
+.story-quote {
+  font-family: var(--serif); font-size: 1.05rem; font-style: italic;
+  color: var(--earth); line-height: 1.6; margin-bottom: 1.2rem;
+}
+.story-trade {
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--sage);
+  background: rgba(74,94,58,0.1); padding: 0.3rem 0.7rem;
+  border-radius: 2px; display: inline-block; margin-bottom: 0.75rem;
+}
+.story-person { font-size: 0.85rem; color: var(--clay); font-weight: 300; }
+
+/* ORIGIN */
+.origin-section {
+  background: var(--sage);
+  color: var(--cream);
+}
+.origin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.origin-text p { margin-bottom: 1.2rem; font-weight: 300; color: var(--mist); line-height: 1.8; }
+.origin-text strong { color: var(--cream); font-weight: 600; }
+.origin-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.origin-stat {
+  background: rgba(245,240,232,0.08);
+  border: 1px solid rgba(245,240,232,0.15);
+  border-radius: 4px; padding: 1.5rem; text-align: center;
+}
+.stat-num {
+  font-family: var(--serif); font-size: 2.5rem; font-weight: 900;
+  color: var(--harvest); line-height: 1; display: block;
+}
+.stat-label {
+  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--mist); opacity: 0.7;
+  margin-top: 0.4rem; display: block;
+}
+
+/* FINAL CTA */
+.final-cta {
+  background: var(--earth);
+  text-align: center; padding: 8rem 2rem;
+}
+.final-cta h2 {
+  font-family: var(--serif); font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900; color: var(--cream); line-height: 1.1;
+  max-width: 700px; margin: 0 auto 1.5rem;
+}
+.final-cta h2 em { font-style: italic; color: var(--harvest); }
+.final-cta p {
+  color: var(--mist); font-weight: 300; max-width: 520px;
+  margin: 0 auto 2.5rem; font-size: 1.05rem;
+}
+
+/* FOOTER */
+footer {
+  background: var(--ink); padding: 2.5rem 2rem;
+  text-align: center;
+}
+footer p {
+  font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: rgba(245,240,232,0.35);
+}
+footer a { color: var(--harvest); text-decoration: none; }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .manifesto-grid, .ebook-grid, .origin-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .form-row { flex-direction: column; }
+  .ebook-cover { max-width: 260px; margin: 0 auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">The Barter Revival</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#ebook">Free Ebook</a>
+    <a href="#newsletter">Newsletter</a>
+    <a href="#newsletter" class="nav-cta">Join Free</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">The Barter Revival Community</p>
+  <h1>It is not over.<br><em>You can still thrive.</em><br>You just need your tribe.</h1>
+  <p class="hero-sub">A free community for people who are done waiting for the economy to cooperate — and ready to build something better with their neighbors.</p>
+  <div class="hero-actions">
+    <a href="#ebook" class="btn-primary">Get the Free Ebook</a>
+    <a href="#newsletter" class="btn-secondary">Join the Newsletter</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto" id="about">
+  <div class="container">
+    <div class="manifesto-grid reveal">
+      <div>
+        <span class="section-label">Our belief</span>
+        <p class="manifesto-quote">"The community itself is the economy. And it belongs to everyone."</p>
+      </div>
+      <div class="manifesto-body">
+        <p>The rules changed. The cost of living doubled. Wages did not keep up. And the systems that were supposed to catch us are stretched thin.</p>
+        <p>But here is what they did not count on: <strong>people who know how to find each other.</strong></p>
+        <p>For most of human history, communities thrived not because everyone had money — but because everyone had <em>each other</em>. Skills were traded. Resources were shared. Neighbors looked out for neighbors.</p>
+        <p><strong>That system never stopped working. We just stopped using it.</strong></p>
+        <p>The Barter Revival exists to help ordinary people rebuild that network — one trade, one meetup, one connection at a time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="what-you-get">
+  <div class="container">
+    <div class="reveal" style="text-align:center; margin-bottom: 1rem;">
+      <span class="section-label">What we teach</span>
+      <h2 class="section-title">Four ways to build your <em>trading community</em></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <span class="feature-num">01 — One to One</span>
+        <h3>Direct Trades</h3>
+        <p>The simplest and most powerful form of barter. Two people, two needs, one fair exchange. We show you exactly how to find partners, set terms, and make the ask without it feeling awkward.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-num">02 — Small Groups</span>
+        <h3>Local Meetups</h3>
+        <p>When six people with different skills meet in a living room, dozens of potential trades emerge. We give you the exact structure to run your first barter meetup this month.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-num">03 — Seasonal</span>
+        <h3>Year-Round Trading</h3>
+        <p>Spring seedlings. Summer abundance. Fall harvests. Winter skills. Every season creates natural surpluses and scarcities — and the smart community trades with those rhythms.</p>
+      </div>
+      <div class="feature-card reveal">
+        <span class="feature-num">04 — Peer Circles</span>
+        <h3>Professional, Social & Interest Groups</h3>
+        <p>Professional barter circles. Parent skill swaps. Maker communities. The deepest trades happen within groups that already share something — a profession, a neighborhood, a passion.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EBOOK -->
+<section class="ebook-section" id="ebook">
+  <div class="container">
+    <div class="ebook-grid">
+      <div class="reveal">
+        <div class="ebook-cover">
+          <span class="ebook-cover-badge">Free Download</span>
+          <p class="ebook-cover-title">The Barter Revival</p>
+          <div style="width:40px;height:2px;background:var(--harvest);margin:1rem auto;"></div>
+          <p class="ebook-cover-sub">A Practical Guide to Building a Local Trading Community</p>
+        </div>
+      </div>
+      <div class="ebook-content reveal">
+        <span class="section-label" style="color:var(--harvest);">Free ebook</span>
+        <h2 class="section-title">Everything you need to start <em>trading today</em></h2>
+        <p style="color:var(--mist);font-weight:300;margin-bottom:0.5rem;">A complete field guide to building a barter community from scratch — written by someone who did it with nothing but time and determination.</p>
+        <ul class="ebook-list">
+          <li>How to make your first trade even if you think you have nothing to offer</li>
+          <li>The exact script for making a barter ask without feeling awkward</li>
+          <li>Step-by-step guide to hosting your first community meetup</li>
+          <li>Seasonal trading strategies that use the time of year as your asset</li>
+          <li>How to build professional and interest-based trading circles</li>
+          <li>Best practices, common mistakes, and the 90-day launch plan</li>
+        </ul>
+        <a href="#newsletter" class="btn-primary">Get the Free Ebook →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section class="stories-section">
+  <div class="container">
+    <div class="reveal" style="text-align:center; margin-bottom:1rem;">
+      <span class="section-label">Real trades, real people</span>
+      <h2 class="section-title">What trading <em>actually looks like</em></h2>
+    </div>
+    <div class="stories-grid">
+      <div class="story-card reveal">
+        <span class="story-trade">Plumbing ↔ Pecan Pies</span>
+        <p class="story-quote">"I posted in my neighborhood group that I could bake but had a leaky pipe. A plumber responded within two hours. We traded. Not a dollar exchanged."</p>
+        <p class="story-person">Linda, 58 — Tennessee</p>
+      </div>
+      <div class="story-card reveal">
+        <span class="story-trade">Tax Prep ↔ Dental Care</span>
+        <p class="story-quote">"I am a retired accountant. She is a new dentist building her practice. We have been trading for two years. I have the cleanest teeth in the county."</p>
+        <p class="story-person">Robert, 64 — Georgia</p>
+      </div>
+      <div class="story-card reveal">
+        <span class="story-trade">Tutoring ↔ Auto Repair</span>
+        <p class="story-quote">"My car runs perfectly. His kids are thriving in school. We figured out we needed each other by accident. Now we tell everyone about barter."</p>
+        <p class="story-person">Sandra, 41 — Alabama</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section" id="newsletter">
+  <div class="container-narrow">
+    <div class="reveal" style="text-align:center;">
+      <span class="section-label">Free weekly newsletter</span>
+      <h2 class="section-title">Join <em>The Barter Revival</em></h2>
+    </div>
+    <div class="newsletter-box reveal">
+      <h3>Get the free ebook + weekly newsletter</h3>
+      <p>Every week: one barter tip, one trade story, one community tool. Plus your free copy of The Barter Revival ebook the moment you sign up.</p>
+      <div class="form-row">
+        <input type="email" class="form-input" placeholder="Your email address">
+        <button class="btn-primary" onclick="handleSignup()">Join Free →</button>
+      </div>
+      <p class="form-note">Free forever. No spam. Unsubscribe any time.</p>
+      <div class="weekly-items">
+        <span class="weekly-item">One barter tip</span>
+        <span class="weekly-item">One trade story</span>
+        <span class="weekly-item">One community tool</span>
+        <span class="weekly-item">Free ebook on signup</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORIGIN -->
+<section class="origin-section">
+  <div class="container">
+    <div class="origin-grid">
+      <div class="origin-text reveal">
+        <span class="section-label" style="color:var(--harvest);">Why I built this</span>
+        <h2 class="section-title" style="color:var(--cream);">Medically retired.<br><em>Not finished.</em></h2>
+        <p>I was medically retired with $200,000 in debt. No income. No clear path forward. And a brain that refused to quit.</p>
+        <p>I could not spend my way out of my situation. So I started asking a different question: <strong>what do I need that someone around me might have?</strong></p>
+        <p>That shift changed everything. I traded skills I had for things I needed. I started building community. And slowly, something remarkable happened.</p>
+        <p>The people around me stopped being strangers and started being my greatest resource. <strong>Not in a cold transactional way — in the warmest, most human way possible.</strong></p>
+        <p>This newsletter, this ebook, this community — it all exists because I needed it to. And I believe you might need it too.</p>
+      </div>
+      <div class="reveal">
+        <div class="origin-stat-grid">
+          <div class="origin-stat">
+            <span class="stat-num">47</span>
+            <span class="stat-label">Trades in year one by one small group</span>
+          </div>
+          <div class="origin-stat">
+            <span class="stat-num">$14k</span>
+            <span class="stat-label">Value exchanged by 6 people in Nashville</span>
+          </div>
+          <div class="origin-stat">
+            <span class="stat-num">0</span>
+            <span class="stat-label">Dollars needed to start your first trade</span>
+          </div>
+          <div class="origin-stat">
+            <span class="stat-num">1</span>
+            <span class="stat-label">Person needed to start a movement</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2>The tribe you need is <em>waiting to be found.</em></h2>
+  <p>Start with a free ebook. Join a free newsletter. Build something real with the people already around you.</p>
+  <a href="#newsletter" class="btn-primary">Start Here — It Is Free →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 The Barter Revival &nbsp;·&nbsp; Built with belief, not budget &nbsp;·&nbsp; <a href="#newsletter">Join the newsletter</a></p>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Stagger feature cards
+document.querySelectorAll('.feature-card').forEach((el, i) => {
+  el.style.transitionDelay = (i * 0.1) + 's';
+});
+
+// Signup handler
+function handleSignup() {
+  const input = document.querySelector('.form-input');
+  const email = input.value.trim();
+  if (!email || !email.includes('@')) {
+    input.style.borderColor = '#8B3A2A';
+    input.placeholder = 'Please enter a valid email';
+    return;
+  }
+  input.style.borderColor = '#4A5E3A';
+  input.value = '';
+  input.placeholder = 'You are in! Check your inbox.';
+  const btn = document.querySelector('.newsletter-box .btn-primary');
+  btn.textContent = 'Welcome to the tribe ✦';
+  btn.style.background = '#4A5E3A';
+  btn.style.color = '#F5F0E8';
+}
+</script>
+</body>
+</html>
